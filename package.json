@@ -1,0 +1,23 @@
+{
+  "name": "dz-rtl-kit",
+  "version": "0.2.0",
+  "description": "RTL-first web components & Arabic utilities (numbers, hijri, plurals) for modern web apps. Crafted by Oussama Boudinar.",
+  "author": "Oussama Boudinar <oussama@dzopensource-lab.dev> (https://github.com/dzopensource-lab)",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  },
+  "repository": { "type": "git", "url": "https://github.com/dzopensource-lab/dz-rtl-kit.git" },
+  "homepage": "https://github.com/dzopensource-lab/dz-rtl-kit",
+  "bugs": { "url": "https://github.com/dzopensource-lab/dz-rtl-kit/issues" }
+}

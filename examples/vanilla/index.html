@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>dz-rtl-kit v0.2.0 — demo · Oussama Boudinar</title>
+  <style>
+    body { font-family: system-ui, "Segoe UI", Tahoma, sans-serif; padding: 2rem; max-width: 900px; margin: 0 auto; }
+    h1 { color: #2563eb; }
+    section { margin: 2rem 0; padding: 1rem; border: 1px solid #e5e7eb; border-radius: 12px; }
+    h2 { margin-top: 0; font-size: 1.1rem; color: #374151; }
+    .out { font-size: 1.25rem; padding: .5rem; background: #f3f4f6; border-radius: 8px; margin: .5rem 0; }
+  </style>
+</head>
+<body>
+  <h1>dz-rtl-kit v0.2.0</h1>
+  <p>مكتبة أدوات ومكوّنات RTL من تطوير <strong>Oussama Boudinar</strong>.</p>
+
+  <section>
+    <h2>1. toArabicWords</h2>
+    <div class="out" id="out-words"></div>
+  </section>
+
+  <section>
+    <h2>2. toHijri</h2>
+    <div class="out" id="out-hijri"></div>
+  </section>
+
+  <section>
+    <h2>3. &lt;ob-table&gt;</h2>
+    <ob-table id="tbl"></ob-table>
+  </section>
+
+  <section>
+    <h2>4. &lt;ob-date-picker&gt;</h2>
+    <ob-date-picker id="dp" label="تاريخ" hijri></ob-date-picker>
+  </section>
+
+  <script type="module">
+    import { toArabicWords, toHijri } from "../../src/index.js";
+    import "../../src/components/ob-table.js";
+    import "../../src/components/ob-date-picker.js";
+
+    document.getElementById("out-words").textContent = toArabicWords(123456);
+    document.getElementById("out-hijri").textContent = toHijri(new Date()).formatted;
+
+    const tbl = document.getElementById("tbl");
+    tbl.columns = [
+      { key: "id", label: "الرقم", sortable: true, align: "center" },
+      { key: "name", label: "الاسم", sortable: true },
+      { key: "city", label: "المدينة", sortable: true },
+    ];
+    tbl.data = [
+      { id: 1, name: "أحمد", city: "الجزائر" },
+      { id: 2, name: "سارة", city: "وهران" },
+      { id: 3, name: "يوسف", city: "قسنطينة" },
+    ];
+  </script>
+</body>
+</html>
